@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Emerald City Automation — Website
 
-## Getting Started
+Marketing site for Emerald City Automation: custom data visualization, AI integration, and workflow automation for law firms and political organizations.
 
-First, run the development server:
+**Live:** [emeraldcityautomation.com](https://emeraldcityautomation.com) *(domain pending)*
+**Preview:** [eca-website-psi.vercel.app](https://eca-website-psi.vercel.app)
+
+## Stack
+
+- Next.js 15 (App Router) · TypeScript · Tailwind v4
+- Fonts: Fraunces (display) + Inter Tight (body) via `next/font/google`
+- Icons: `lucide-react`
+- Hosting: Vercel (auto-deploy on push to `main`)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — dev server with Turbopack
+- `npm run build` — production build
+- `npm run lint` — ESLint
+- `npx tsc --noEmit` — TypeScript check
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                   Next.js App Router pages and global CSS
+components/
+  sections/            One file per landing-page section
+  shared/              Nav, Footer, Reveal (scroll animation)
+  visuals/             Inline-SVG visual motifs
+lib/                   Helpers (cn() class composition)
+docs/superpowers/      Design spec and implementation plan
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding shadcn components (when needed)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx shadcn@latest add <component>
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Not initialized by default — add per-component on demand.
