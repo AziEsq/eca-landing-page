@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f4f1ea;
+  --cream-deep: #ebe6da;
+  --ink: #0e1f18;
+  --ink-soft: #2b3a33;
+  --emerald: #0f5132;
+  --emerald-deep: #0a3a23;
+  --emerald-bright: #1a7a4a;
+  --brass: #b08d57;
+  --rule: rgba(14, 31, 24, 0.12);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-emerald: var(--emerald);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-bright: var(--emerald-bright);
+  --color-brass: var(--brass);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+html,
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--emerald);
+  color: var(--cream);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30;
+}
+
+.hairline {
+  border-color: var(--rule);
+}
+
+/* Subtle paper grain overlay — applied to body for warmth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.055 0 0 0 0 0.122 0 0 0 0 0.094 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Motion */
+@keyframes eca-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eca-rise {
+  opacity: 0;
+  animation: eca-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.eca-rise-1 { animation-delay: 0ms; }
+.eca-rise-2 { animation-delay: 120ms; }
+.eca-rise-3 { animation-delay: 240ms; }
+.eca-rise-4 { animation-delay: 360ms; }
+.eca-rise-5 { animation-delay: 480ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eca-rise,
+  .eca-rise-1,
+  .eca-rise-2,
+  .eca-rise-3,
+  .eca-rise-4,
+  .eca-rise-5 {
+    animation: none;
+    opacity: 1;
+  }
+}
