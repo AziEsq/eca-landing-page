@@ -94,3 +94,43 @@ body::before {
     opacity: 1;
   }
 }
+
+/* Work card motif hover-pop. Inner SVG shapes lift/scale on card hover,
+   staggered so the eye reads a sequence rather than a single jolt. */
+.motif-pop {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.group:hover .motif-pop {
+  transform: scale(1.18);
+}
+
+/* Bars grow upward from a baseline, not from their center. */
+.motif-pop-bar {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.group:hover .motif-pop-bar {
+  transform: scaleY(1.2);
+}
+
+.motif-pop-d1 { transition-delay: 0ms; }
+.motif-pop-d2 { transition-delay: 70ms; }
+.motif-pop-d3 { transition-delay: 140ms; }
+.motif-pop-d4 { transition-delay: 210ms; }
+.motif-pop-d5 { transition-delay: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motif-pop,
+  .motif-pop-bar {
+    transition: none;
+  }
+  .group:hover .motif-pop,
+  .group:hover .motif-pop-bar {
+    transform: none;
+  }
+}
