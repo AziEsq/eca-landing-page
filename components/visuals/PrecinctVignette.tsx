@@ -74,6 +74,7 @@ export function PrecinctVignette({ className }: Props) {
             key={i}
             d={hexPath(c.cx, c.cy, HEX_R - 1)}
             fill={SHADE_FILL[c.shade]}
+            className="hex-cell"
           />
         ))}
       </g>
