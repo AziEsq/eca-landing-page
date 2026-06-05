@@ -1,7 +1,9 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
-// Next.js renders this JSX to a PNG at request time. Served at
-// /opengraph-image and auto-referenced as the OG / Twitter card.
+// Next.js renders this JSX to a PNG. Served at /opengraph-image and
+// auto-referenced as the OG / Twitter card.
 
 export const runtime = "nodejs";
 
@@ -15,75 +17,15 @@ export const size = {
 
 export const contentType = "image/png";
 
-/**
- * Try to fetch a Google Font subset as TTF for Satori. Returns null on
- * any failure so the image still renders (Satori falls back to its
- * built-in font). Never throws.
- */
-async function tryLoadGoogleFont(
-  family: string,
-  text: string,
-  italic = false
-): Promise<ArrayBuffer | null> {
-  try {
-    const familyParam = italic ? `${family}:ital@1` : family;
-    const url = `https://fonts.googleapis.com/css2?family=${familyParam}&text=${encodeURIComponent(
-      text
-    )}`;
-    const cssResp = await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      },
-    });
-    if (!cssResp.ok) return null;
-    const css = await cssResp.text();
-    const match = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/);
-    if (!match) return null;
-    const fontResp = await fetch(match[1]);
-    if (!fontResp.ok) return null;
-    return await fontResp.arrayBuffer();
-  } catch {
-    return null;
-  }
-}
-
 export default async function OpengraphImage() {
-  const regularText =
-    "The data is yours. The advantage is . § 01 Skokie, IL · Est. 2022 Emerald City Automation emeraldcityautomation.com";
-  const italicText = "built.";
-
+  // Load Fraunces variable fonts bundled in /app/fonts via Node fs.
+  // Works at both build-time prerender and request-time. No external
+  // fetch — no chance of an upstream CDN failing.
+  const fontsDir = path.join(process.cwd(), "app", "fonts");
   const [fraunces, frauncesItalic] = await Promise.all([
-    tryLoadGoogleFont("Fraunces", regularText, false),
-    tryLoadGoogleFont("Fraunces", italicText, true),
+    readFile(path.join(fontsDir, "Fraunces.ttf")),
+    readFile(path.join(fontsDir, "Fraunces-Italic.ttf")),
   ]);
-
-  const fonts: {
-    name: string;
-    data: ArrayBuffer;
-    style: "normal" | "italic";
-    weight: 400;
-  }[] = [];
-  if (fraunces) {
-    fonts.push({
-      name: "Fraunces",
-      data: fraunces,
-      style: "normal",
-      weight: 400,
-    });
-  }
-  if (frauncesItalic) {
-    fonts.push({
-      name: "Fraunces",
-      data: frauncesItalic,
-      style: "italic",
-      weight: 400,
-    });
-  }
-
-  // Use Fraunces when available; otherwise fall back to a generic serif
-  // so the layout doesn't reflow weirdly with Satori's default sans.
-  const displayFont = fraunces ? "Fraunces" : "serif";
 
   return new ImageResponse(
     (
@@ -95,8 +37,8 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 80px",
-          fontFamily: displayFont,
+          padding: "64px 80px",
+          fontFamily: "Fraunces",
         }}
       >
         {/* Top eyebrow row */}
@@ -105,7 +47,7 @@ export default async function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 24,
-            fontSize: 22,
+            fontSize: 20,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
             color: "#2b3a33",
@@ -123,26 +65,36 @@ export default async function OpengraphImage() {
           <span style={{ color: "#0f5132" }}>§ 01</span>
         </div>
 
-        {/* Headline */}
+        {/* Headline — locked to two lines, tight kerning */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 128,
-            lineHeight: 0.95,
-            letterSpacing: "-0.025em",
+            fontSize: 108,
+            lineHeight: 0.98,
+            letterSpacing: "-0.035em",
             color: "#0e1f18",
           }}
         >
-          <div style={{ display: "flex" }}>The data is yours.</div>
-          <div style={{ display: "flex", alignItems: "baseline" }}>
+          <div style={{ display: "flex", whiteSpace: "nowrap" }}>
+            The data is yours.
+          </div>
+          <div
+            style={{
+              display: "flex",
+              whiteSpace: "nowrap",
+              alignItems: "baseline",
+              marginTop: 4,
+            }}
+          >
             <span>The advantage is</span>
             <span
               style={{
                 fontStyle: "italic",
                 color: "#0f5132",
-                marginLeft: 24,
-                borderBottom: "4px solid #b08d57",
+                marginLeft: 16,
+                borderBottom: "5px solid #b08d57",
+                paddingBottom: 2,
               }}
             >
               built.
@@ -156,12 +108,12 @@ export default async function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            fontSize: 22,
+            fontSize: 20,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
             color: "#2b3a33",
             borderTop: "1px solid rgba(14,31,24,0.2)",
-            paddingTop: 24,
+            paddingTop: 20,
           }}
         >
           <span style={{ color: "#0e1f18" }}>Emerald City Automation</span>
@@ -171,7 +123,20 @@ export default async function OpengraphImage() {
     ),
     {
       ...size,
-      fonts: fonts.length > 0 ? fonts : undefined,
+      fonts: [
+        {
+          name: "Fraunces",
+          data: fraunces,
+          style: "normal",
+          weight: 400,
+        },
+        {
+          name: "Fraunces",
+          data: frauncesItalic,
+          style: "italic",
+          weight: 400,
+        },
+      ],
     }
   );
 }
