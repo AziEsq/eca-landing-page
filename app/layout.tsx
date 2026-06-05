@@ -16,9 +16,26 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Emerald City Automation",
+  metadataBase: new URL("https://emeraldcityautomation.com"),
+  title: {
+    default: "Emerald City Automation",
+    template: "%s · Emerald City Automation",
+  },
   description:
     "Custom data visualization, AI integration, and workflow automation for law firms and political organizations.",
+  openGraph: {
+    title: "Emerald City Automation",
+    description: "The data is yours. The advantage is built.",
+    url: "https://emeraldcityautomation.com",
+    siteName: "Emerald City Automation",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Emerald City Automation",
+    description: "The data is yours. The advantage is built.",
+  },
 };
 
 export default function RootLayout({
