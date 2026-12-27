@@ -19,10 +19,10 @@ This is the marketing site for **Emerald City Automation**, a tech consulting pr
 - `npm run dev` — local dev server (port 3000)
 - `npm run build` — production build; run before commits that touch layout
 - `npm run lint` — ESLint
-- `npm run typecheck` — `tsc --noEmit`
+- `npx tsc --noEmit` — type check (there is no npm script for it)
 - `npx shadcn@latest add <component>` — add shadcn components individually
 
-After non-trivial changes, run `npm run build` and `npm run typecheck` and surface any errors rather than leaving them.
+After non-trivial changes, run `npm run build` and `npx tsc --noEmit` and surface any errors rather than leaving them.
 
 ## Project Structure
 
